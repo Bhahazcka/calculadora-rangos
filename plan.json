@@ -1,0 +1,197 @@
+{
+  "empresa": "HGW (Healthy Green World) Bolivia",
+  "fuente": "Catálogo Enero 2026 Bolivia, plan de compensación en las páginas 125 a 149 de 153; catálogo de productos en las páginas 3 a 122",
+  "estado": "Versión Bolivia, validada contra el documento. Reemplaza al análisis hecho con el catálogo de Colombia.",
+  "glosario": {
+    "BV": "Bono Valor asignado a cada producto; base de cálculo de los bonos",
+    "activo": "Distribuidor con compra mínima de 10 BV en el mes",
+    "inactivo": "Sin compras por más de 12 meses",
+    "estructura": "Una sola línea y un solo punto de por vida; el nuevo afiliado se ubica automáticamente a la derecha del último directo inscrito",
+    "ganancia_mutua": "Cada bono se reparte 50% al patrocinador y 50% al patrocinado"
+  },
+  "membresias": [
+    {
+      "id": "prejunior",
+      "bv_ingreso": 50
+    },
+    {
+      "id": "junior",
+      "bv_ingreso": 100
+    },
+    {
+      "id": "senior",
+      "bv_ingreso": 300
+    },
+    {
+      "id": "master",
+      "bv_ingreso": 600
+    }
+  ],
+  "reglas_membresia": {
+    "se_define_por": "BV de la primera compra; se sube con nuevas compras",
+    "plazo_para_ascender_meses": 6,
+    "compra_minima_para_crecer_bv": 50,
+    "cobra_todos_los_bonos_desde": "senior y master con compra mínima de 10 BV al mes, sin importar rango ni estructura"
+  },
+  "bonos": [
+    {
+      "n": 1,
+      "id": "venta_publico",
+      "regla": "Diferencia entre precio público y precio distribuidor, valor de 30%. Ejemplo del documento: público 100, distribuidor 70, gana 30. El BV generado cuenta para la recompra mensual."
+    },
+    {
+      "n": 2,
+      "id": "inicio_rapido",
+      "regla": "Reparte 20% de los BV de la primera compra hasta completar la membresía master (600 BV). 50% patrocinador y 50% patrocinado. Se paga en primera y segunda generación."
+    },
+    {
+      "n": 3,
+      "id": "desarrollo",
+      "niveles": 10,
+      "regla": "Se gana de la primera compra de la línea directa y de la línea del patrocinador hasta diez niveles. Se aplica ganancia mutua. Paga según la membresía menor del par (confirmado por el usuario): valor = [0,2 / 0,5 / 1,5 / 3,0 BV][índice de la membresía menor].",
+      "tabla_bv": {
+        "columnas": [
+          "prejunior",
+          "junior",
+          "senior",
+          "master"
+        ],
+        "filas": {
+          "prejunior": [
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "junior": [
+            0.2,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "senior": [
+            0.2,
+            0.5,
+            1.5,
+            1.5
+          ],
+          "master": [
+            0.2,
+            0.5,
+            1.5,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "n": 4,
+      "id": "equipo",
+      "regla": "Balance de BV acumulado entre la línea del patrocinador y la del patrocinado; se toma como base la línea más baja. Se calcula a diario y se paga semanal. Se aplica ganancia mutua. Se paga según la membresía del patrocinado.",
+      "porcentaje": {
+        "prejunior": 0.05,
+        "junior": 0.07,
+        "senior": 0.08,
+        "master": 0.1
+      },
+      "tope_diario_bv": {
+        "prejunior": 50,
+        "junior": 120,
+        "senior": 360,
+        "master": 720
+      }
+    },
+    {
+      "n": 5,
+      "id": "elite",
+      "regla": "Se calcula sobre la ganancia del bono de equipo. Solo senior y master. 4% por generación.",
+      "generaciones": {
+        "senior": 3,
+        "master": 6
+      },
+      "porcentaje_por_generacion": 0.04
+    },
+    {
+      "n": 6,
+      "id": "recompra",
+      "regla": "Reparte 5% de la compra del distribuidor hasta diez niveles por cada línea directa y la del patrocinador, con ganancia mutua. Además, 5% de lo ganado en inicio rápido, equipo, élite y desarrollo se abona en la tienda virtual como valor para comprar productos.",
+      "condicion": "Comprar más de 10 BV por mes (personal o por ventas al público en la tienda virtual)"
+    }
+  ],
+  "rangos_de_honor": {
+    "base": "Ganancia acumulada en dólares; cada rango genera un certificado",
+    "escalera": [
+      {
+        "rango": "Plata",
+        "requisito": "Ganancia acumulada propia de US$500 a US$1.499,99"
+      },
+      {
+        "rango": "Oro",
+        "requisito": "Ganancia acumulada propia de US$1.500 a US$2.999,99"
+      },
+      {
+        "rango": "Platino",
+        "requisito": "Ganancia acumulada propia desde US$3.000"
+      },
+      {
+        "rango": "Diamante",
+        "requisito": "Ganancia acumulada propia de US$5.000"
+      },
+      {
+        "rango": "1 a 7 Diamantes",
+        "requisito": "N socios directos que acumulan cada uno US$5.000 de ganancia (N = 1 a 7)",
+        "premio_7": "Viaje internacional, presupuesto US$3.000"
+      },
+      {
+        "rango": "Diamante Azul 1 a 5",
+        "requisito": "Ser Diamante de 7 Estrellas y tener N directos (1 a 5) en Diamante de 7 Estrellas",
+        "beneficio_pct_margen_neto_america": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ]
+      },
+      {
+        "rango": "Corona 1 a 3",
+        "requisito": "Ser Diamante Azul y tener N directos (1 a 3) en Diamante Azul",
+        "beneficio_pct_facturacion_america": [
+          0.2,
+          0.4,
+          0.5
+        ]
+      }
+    ],
+    "pago_azul_y_corona": "Trimestral, a partir de los trimestres posteriores a la fecha en que se alcanzó el rango; el cálculo de rango es a fin de cada mes",
+    "premios": [
+      {
+        "premio": "Fondo para automóvil",
+        "condicion": "Ganancia de US$100.000 en un año acumulado",
+        "monto": "hasta US$30.000"
+      },
+      {
+        "premio": "Fondo para departamento",
+        "condicion": "Ganancia de US$200.000 en un año acumulado",
+        "monto": "US$80.000, o US$50.000 el segundo año si el primero ganó el automóvil"
+      }
+    ],
+    "limites": "Premio especial una sola vez en la vida; máximo premio por vendedor una sola vez en la vida"
+  },
+  "catalogo": {
+    "estructura": "79 productos con código, ventajas, beneficios, modo de uso y presentación, sin precio ni BV por producto",
+    "productos_con_codigo": 79,
+    "pendiente": "El catálogo de Bolivia no muestra precios ni BV por producto"
+  },
+  "pendientes_criticos": [
+    "Lista de precios con BV por producto (el catálogo no la trae)",
+    "Confirmar el tipo de cambio: Bs 8 por US$ (catálogo) frente a Bs 10 por BV (indicado por el usuario)"
+  ],
+  "equivalencias": {
+    "bv_a_usd": 1,
+    "bs_por_bv_segun_usuario": 10,
+    "tipo_de_cambio_rangos_segun_catalogo_bs_por_usd": 8,
+    "nota": "El catálogo indica Bs 8 por US$ para los cálculos de rangos; el usuario indicó 1 BV = Bs 10. Ambos valores son editables en la herramienta. El documento aclara que la empresa puede variar el factor de conversión de BV cada año."
+  },
+  "nota_bonos": "El plan de Bolivia lista 6 formas de ganar dinero. El Bono de Mérito Personal aparecía solo en el catálogo de Colombia y se retiró. Las tablas de desarrollo, equipo y élite son idénticas. Los bonos semanales y mensuales se pagan según un manual de pago que el usuario pidió ignorar."
+}
